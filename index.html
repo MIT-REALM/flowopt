@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="FlowOptimizer: Learning-to-Optimize via Deep Unfolded Flows">
+  <meta name="keywords" content="Learning to optimize; L2O; Deep unfolding; Flow matching; Generative modeling; Population-based optimization; Non-convex optimization">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L2O via Deep Unfolded Flows</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- <link rel="icon" href="./static/images/favicon.png"> -->
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg" />
+  <link rel="icon" type="image/png" href="./static/images/favicon.png" />
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <!-- <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script> -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default'></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://syzhang092218-source.github.io/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://mit-realm.github.io/def-marl/">
+            Def-MARL: Distributed Epigraph Form Multi-agent Reinforcement Learning
+          </a>
+          <a class="navbar-item" href="https://mit-realm.github.io/gcbfplus/">
+            GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control
+          </a>
+          <a class="navbar-item" href="https://mit-realm.github.io/gcbf-website/">
+            GCBFv0: Neural Graph Control Barrier Functions for Distributed Safe Multi-agent Control
+          </a>
+          <a class="navbar-item" href="https://arxiv.org/abs/2311.13714">
+            Survey: Learning Safe Control for Multi-Robot Systems: Methods, Verification, and Open Challenges
+          </a>
+          <a class="navbar-item" href="https://mit-realm.github.io/neuriss-website/">
+            NeurISS: Learning stabilizing controllers for networked dynamical systems
+          </a>
+          <a class="navbar-item" href="https://realm.mit.edu">
+            REALM Website
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Learning-to-Optimize via Deep Unfolded Flows</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://asaravanos.github.io/">Augustinos D. Saravanos</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://oswinso.xyz/">Oswin So</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://sabbirahmad26.github.io/">H. M. Sabbir Ahmad</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="http://chuchu.mit.edu/">Chuchu Fan</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Massachusetts Institute of Technology &nbsp&nbsp&nbsp&nbsp<sup>2</sup>Boston University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <!-- <span class="link-block">
+                <a href="https://youtu.be/TODO"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Supplementary Video</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://youtu.be/TODO"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Presentation Video</span>
+                </a>
+              </span> -->
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser videos removed (DGPPO). Restore this section if a teaser video is added later. -->
+<!-- <section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3"><center>Teaser headline here.</center></h2>
+      <div class="hero-body">
+        <center>
+          <video width="24%" autoplay="" muted="" loop="" controls>
+            <source src="./videos/your_video.mp4" type="video/mp4">
+          </video>
+        </center>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <!-- Paper video. -->
+    <!-- <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/TODO?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div> -->
+    <!--/ Paper video. -->
+
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We introduce <b>FlowOptimizer</b>, a deep unfolded, flow-based framework for learned iterative optimization. Motivated by the expressiveness of flow models, we represent each optimization iteration via a velocity field that operates on a population of candidate solutions, i.e., a set of parallel iterates, conditioned on contextual information including their objective values and gradients, as well as population-level statistics. The velocity field is initially trained in a simulation-free manner by matching displacements from source populations to improved target ones obtained through sampling the objective. Subsequently, we unfold this velocity field as the internal iteration of an optimization sequence, and fine-tune it in an end-to-end manner by directly optimizing objective values over a targeted class of problems. Notably, FlowOptimizer is a self-supervised framework whose training relies solely on objective evaluations without requiring knowledge of solutions. We evaluate our approach on a series of tasks from standard non-convex optimization benchmarks to real-world problems from supply chain, robotics and power grid applications. FlowOptimizer consistently outperforms well-established sampling-based/gradient-based traditional optimization and learning-to-optimize methods by orders of magnitude in terms of solution quality. We further highlight its ability to be trained on low-dimensional problems and successfully generalize to substantially higher-dimensional (&times;10) ones.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  
+  <!-- <div class="container is-max-desktop"> -->
+    <!-- Section 1: Conceptual Overview (paper Fig. 1)
+    <h2 class="title is-3">Bridging optimization and generative modeling</h2>
+    <div class="column">
+      <div class="columns is-centered">
+        <img src="figs/overview.jpg"
+          class="center-image"
+          style="padding: 0px 50px 0px 0px; max-width: 50%;"
+          alt="Conceptual overview of FlowOptimizer"/>
+          <p>
+            <b>FlowOptimizer</b> learns to optimize by treating each iteration as a learned <b>transport of a population</b> of candidate solutions, driven by a flow-based velocity field.
+            <br><br>
+            From an <b>optimization</b> perspective, it bridges <b>gradient-based</b> methods (which exploit local derivative information) and <b>sampling-based</b> methods (which explore robustly but scale poorly), combining their complementary strengths in a single learnable framework.
+            <br><br>
+            From a <b>machine learning</b> perspective, it lies at the intersection of <b>learning-to-optimize</b> and <b>generative modeling</b> &mdash; leveraging the expressiveness of flow models to capture population-level optimization dynamics.
+          </p>
+      </div>
+    </div> -->
+
+    <!-- Section 2: Core Iteration (paper Fig. 2, Eqs. 2-3) -->
+    <!-- <div class="column"></div>
+    <h2 class="title is-3">One iteration = a learned population update</h2>
+    <div class="column">
+      <div class="columns is-centered">
+        <img src="figs/core_iteration.jpg"
+          class="center-image"
+          style="padding: 0px 50px 0px 0px; max-width: 50%;"
+          alt="FlowOptimizer core iteration"/>
+          <p>
+            At each iteration \(k\), FlowOptimizer transforms a <b>population</b> of candidate solutions \(\mathcal{X}^k=\{x^k_j\}_{j=1}^P\) into an improved one, conditioned on contextual information \(c^k\) (objective values, gradients, and population-level statistics):
+            <br><br>
+            <center>\(\mathcal{X}^{k+1} = \mathcal{T}(\mathcal{X}^k, c^k)\)</center>
+            <br>
+            We parameterize this transformation as the flow induced by a learnable, context-conditioned <b>velocity field</b> \(v_\theta\) acting jointly on the whole population:
+            <br><br>
+            <center>\(\dot{z}_t = v_\theta(z_t, t, c^k), \qquad z_{t=0}=\mathcal{X}^k\)</center>
+            <br>
+            The update is obtained by integrating the ODE and setting \(\mathcal{X}^{k+1}=z_{t=1}\). A <b>self-attention</b> architecture makes \(v_\theta\) permutation-equivariant over the population, capturing inter-member interactions. An optional base sampler can be applied first to stabilize exploration.
+          </p>
+      </div>
+    </div> -->
+
+    <!-- Section 3: Deep Unfolding (paper Fig. 3, Eqs. 12-13) -->
+    <!-- <div class="column"></div>
+    <h2 class="title is-3">Unfolding the flow into a deep optimizer</h2>
+    <div class="column">
+      <div class="content">
+        <img src="figs/unfolded_architecture.jpg"
+          class="center-image"
+          width="90%"
+          alt="deep unfolded FlowOptimizer architecture"/>
+      </div>
+    </div>
+    <p>
+      We unroll \(K\) FlowOptimizer iterations as sequential layers of a deep network, yielding the full <b>deep unfolded</b> architecture trained end-to-end. Training proceeds in two phases:
+      <br><br>
+      <b>1. Flow-matching pre-training.</b> A single velocity field is trained in a <b>simulation-free</b> manner to match displacements from source populations to improved target populations obtained by sampling the objective &mdash; no ground-truth solutions required.
+      <br><br>
+      <b>2. End-to-end fine-tuning.</b> The unfolded layers are jointly optimized by directly minimizing the objective values of the population iterates. The per-iteration loss balances the <i>best</i> and <i>mean</i> objective in the population,
+      <br><br>
+      <center>\(\ell_k(\mathcal{X}^k) = \alpha\,\mathrm{Best}(f(\mathcal{X}^k)) + (1-\alpha)\,\mathrm{Mean}(f(\mathcal{X}^k))\)</center>
+      <br>
+      and the total training loss aggregates these across all unfolded iterations with weights \(w_k\):
+      <br><br>
+      <center>\(\mathcal{L}_{\mathrm{FT}} = \sum_{k=1}^{K} w_k\,\ell_k(\mathcal{X}^k)\)</center>
+      <br>
+      This makes FlowOptimizer a fully <b>self-supervised</b> optimizer that learns purely from objective evaluations.
+    </p> -->
+
+    <!-- Results 1: Standard Benchmarks (paper Fig. 4) -->
+    <!-- <div class="column"></div>
+    <h2 class="title is-3">Results: standard optimization benchmarks</h2>
+    <div class="column">
+      <div class="content">
+        <img src="figs/benchmarks.jpg"
+          class="center-image"
+          width="90%"
+          alt="standard optimization benchmark results"/>
+      </div>
+      <p align="center">
+        <b>Highly non-convex benchmarks (Ackley, Rastrigin, Levy, \(n=30\)).</b> FlowOptimizer reaches significantly lower objective error in shorter wall-clock time, with reduced variance across runs, while gradient-based and L2O baselines stagnate in poor local minima and sampling-based methods converge slowly.
+      </p>
+    </div>
+
+    <!-- Results 2: Real-World Problems (paper Table 1) -->
+    <!-- <div class="column"></div>
+    <h2 class="title is-3">Results: real-world optimization problems</h2>
+    <div class="column">
+      <div class="content">
+        <p>
+          Across robotics, power grid, and supply chain problems, FlowOptimizer consistently achieves the lowest error, with the performance gap <b>widening as the problem dimension grows</b>. The table reports the average ratio \(\mathrm{Best}(f(\mathcal{X}^k))/f(\mu^0)\) (lower is better); the best result per row is in <b>bold</b>.
+        </p>
+        <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered"> --> -->
+          <!-- <thead>
+            <tr>
+              <th>Problem Class</th>
+              <th>Dim. \(n\)</th>
+              <th>RS</th>
+              <th>CEM</th>
+              <th>CMA-ES</th>
+              <th>MS-GD</th>
+              <th>MS-NAG</th>
+              <th>L2O-GD</th>
+              <th>FlowOpt (ours)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">Robotic Arm</td>
+              <td>10</td><td>0.18</td><td>0.09</td><td>0.008</td><td>0.014</td><td>0.021</td><td>0.012</td><td><b>0.003</b></td>
+            </tr>
+            <tr>
+              <td>30</td><td>0.31</td><td>0.18</td><td>0.04</td><td>0.18</td><td>0.17</td><td>0.12</td><td><b>0.007</b></td>
+            </tr>
+            <tr>
+              <td rowspan="2">Power Grid</td>
+              <td>20</td><td>0.53</td><td>0.14</td><td>0.03</td><td>0.05</td><td>0.03</td><td>0.03</td><td><b>5e-4</b></td>
+            </tr>
+            <tr>
+              <td>50</td><td>0.83</td><td>0.31</td><td>0.11</td><td>0.23</td><td>0.17</td><td>0.08</td><td><b>1.2e-3</b></td>
+            </tr>
+            <tr>
+              <td rowspan="2">Supply Chain</td>
+              <td>40</td><td>0.47</td><td>0.09</td><td>0.05</td><td>0.07</td><td>0.03</td><td>0.013</td><td><b>0.007</b></td>
+            </tr>
+            <tr>
+              <td>80</td><td>0.68</td><td>0.14</td><td>0.06</td><td>0.09</td><td>0.03</td><td>0.027</td><td><b>0.013</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Results 3: Generalization (paper Fig. 5) -->
+    <!-- <div class="column"></div>
+    <h2 class="title is-3">Results: generalization to higher dimensions</h2>
+    <div class="column">
+      <div class="content">
+        <img src="figs/generalization.jpg"
+          class="center-image"
+          width="80%"
+          alt="generalization to higher-dimensional problems"/>
+      </div>
+      <p align="center">
+        <b>Trained on 20D, deployed on 200D (\(\times 10\)).</b> The dimension-agnostic variant of FlowOptimizer retains strong performance despite the tenfold increase in dimensionality, while gradient-based, sampling-based, and L2O baselines degrade severely under the same wall-clock budget.
+      </p>
+    </div> -->
+
+
+  <!-- Concurrent Work. -->
+  <!-- <div class="column"></div>
+  <h2 class="title is-3">Related Work</h2>
+  <div class="column">
+    <div class="content">
+      <div class="content has-text-justified">
+        <p>
+          This work is built on our previous work <a href="https://mit-realm.github.io/gcbfplus/">GCBF+</a> and <a href="https://mit-realm.github.io/gcbf-website/">GCBFv0</a>, which eliminates the requirement of a performant nominal policy and the knowledge of dynamics. 
+          <br>
+          <br>
+          For the multi-agent constrained optimal control problem, we can also directly solve it without a CBF (better sampling efficiency but less robustness) using Distributed Epigraph Form MARL (<a href="https://mit-realm.github.io/def-marl/">Def-MARL</a>).
+          <br>
+          <br>
+          For a survey of the field of learning safe control for multi-robot systems, see <a rel="survey" href="https://arxiv.org/pdf/2311.13714.pdf">this paper</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section> --> -->
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>Citation coming soon.</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+            This webpage template is based that used by <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>. 
+            We sincerely thank <a href="https://keunhong.com/">Keunhong Park</a> for developing and open-sourcing this template.
+          </p>
+        </div>
+      </div>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
