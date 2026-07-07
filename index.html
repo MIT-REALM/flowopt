@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=35">
   <!-- <link rel="icon" href="./static/images/favicon.png"> -->
   <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg" />
   <link rel="icon" type="image/png" href="./static/images/favicon.png" />
@@ -27,7 +27,19 @@
   <!-- <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script> -->
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default'></script>
+  <!-- MathJax 3: LaTeX rendering. Use \( \) for inline math and \[ \] for display.
+       ($...$ shorthand is intentionally disabled so literal dollar signs in text
+       are never mistaken for math.) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
 </head>
 <body>
 
@@ -41,7 +53,7 @@
   </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="https://syzhang092218-source.github.io/">
+      <a class="navbar-item" href="https://asaravanos.github.io/">
       <span class="icon">
           <i class="fas fa-home"></i>
       </span>
@@ -103,7 +115,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="#"
+                <a href="https://openreview.net/pdf?id=ZOtOq7hxJP"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -158,35 +170,112 @@
   </div>
 </section>
 
-<!-- Teaser videos removed (DGPPO). Restore this section if a teaser video is added later. -->
-<!-- <section class="hero teaser">
-  <div class="container is-max-desktop">
+<!-- Teaser hero figures: concept diagram (left) + landscape (right). -->
+<section class="hero teaser teaser--figs">
+  <div class="container is-max-widescreen">
     <div class="hero-body">
-      <h2 class="title is-3"><center>Teaser headline here.</center></h2>
-      <div class="hero-body">
-        <center>
-          <video width="24%" autoplay="" muted="" loop="" controls>
-            <source src="./videos/your_video.mp4" type="video/mp4">
-          </video>
-        </center>
+      <div class="teaser-duo">
+
+        <!-- Left column: concept diagram (top) + deep-unfolded architecture (bottom) -->
+        <div class="teaser-duo__item teaser-duo__col">
+          <div class="concept-fig">
+          <svg viewBox="12 14 876 336" role="img"
+               aria-label="FlowOptimizer sits at the intersection of optimization areas (gradient-based, sampling-based) and machine learning paradigms (learning-to-optimize, generative modeling)."
+               xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="cfShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/>
+              </filter>
+              <marker id="cfArrowBlue" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+                      orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#9aa0e6"/>
+              </marker>
+              <marker id="cfArrowPink" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+                      orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#e6a9c6"/>
+              </marker>
+              <marker id="cfArrowPurple" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+                      orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#c9a0d6"/>
+              </marker>
+              <marker id="cfArrowGreen" viewBox="0 0 10 10" refX="9" refY="5"
+                      markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+                      orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#2f8a3a"/>
+              </marker>
+            </defs>
+
+            <!-- Left group: Optimization Areas -->
+            <rect x="20" y="60" width="300" height="280" rx="18" fill="#eef0fb"/>
+            <text x="170" y="42" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="30" font-weight="700" fill="#141b8c">Optimization</text>
+            <rect x="55" y="95" width="230" height="95" rx="14" fill="#c9cdf2"/>
+            <text x="170" y="150" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="25" font-weight="700" fill="#141b8c">Gradient-based</text>
+            <rect x="55" y="215" width="230" height="95" rx="14" fill="#f3dbe6"/>
+            <text x="170" y="270" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="25" font-weight="700" fill="#7a2547">Sampling-based</text>
+
+            <!-- Right group: ML Paradigms -->
+            <rect x="580" y="60" width="300" height="280" rx="18" fill="#fbeede"/>
+            <text x="730" y="42" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="30" font-weight="700" fill="#8a5a1e">Machine Learning</text>
+            <rect x="615" y="95" width="230" height="95" rx="14" fill="#e6d4ec"/>
+            <text x="730" y="138" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="24" font-weight="700" fill="#5e2352">Learning-to-</text>
+            <text x="730" y="168" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="24" font-weight="700" fill="#5e2352">Optimize (L2O)</text>
+            <rect x="615" y="215" width="230" height="95" rx="14" fill="#cdeecb"/>
+            <text x="730" y="258" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="24" font-weight="700" fill="#1f6b28">Generative</text>
+            <text x="730" y="288" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="24" font-weight="700" fill="#1f6b28">Modeling</text>
+
+            <!-- Center circle (drawn before arrows so the inner arrowheads stay visible) -->
+            <circle cx="450" cy="180" r="105" fill="#f7d9d9" stroke="#3a3a3a"
+                    stroke-width="5" filter="url(#cfShadow)"/>
+            <text x="450" y="172" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="34" font-weight="700" fill="#7a1f1f">Flow</text>
+            <text x="450" y="212" text-anchor="middle" font-family="'Google Sans',sans-serif"
+                  font-size="34" font-weight="700" fill="#7a1f1f">Optimizer</text>
+
+            <!-- Double-headed arrows connecting the panels to the center.
+                 marker-start touches the card's inner edge; marker-end touches
+                 the circle circumference (center 450,180 r=105). -->
+            <line x1="287" y1="142" x2="348" y2="156" stroke="#9aa0e6" stroke-width="5"
+                  marker-start="url(#cfArrowBlue)" marker-end="url(#cfArrowBlue)"/>
+            <line x1="287" y1="262" x2="356" y2="227" stroke="#e6a9c6" stroke-width="5"
+                  marker-start="url(#cfArrowPink)" marker-end="url(#cfArrowPink)"/>
+            <line x1="613" y1="142" x2="552" y2="156" stroke="#c9a0d6" stroke-width="5"
+                  marker-start="url(#cfArrowPurple)" marker-end="url(#cfArrowPurple)"/>
+            <line x1="613" y1="262" x2="544" y2="227" stroke="#2f8a3a" stroke-width="5"
+                  marker-start="url(#cfArrowGreen)" marker-end="url(#cfArrowGreen)"/>
+          </svg>
+          </div>
+
+          <!-- Deep-unfolded architecture -->
+          <figure class="teaser-figure teaser-figure--unfolded">
+            <img src="./figs/deep_unfolded_flowopt.png"
+                 alt="Deep-unfolded FlowOptimizer: K flow-model iterations, each conditioned on an extended context, unrolled and trained end-to-end against a training loss."/>
+          </figure>
+        </div>
+
+        <!-- Right: landscape figure -->
+        <div class="teaser-duo__item teaser-figure">
+          <img src="./figs/flow_optimizer.png"
+               alt="FlowOptimizer transports a population of candidate solutions down a rugged non-convex landscape, guided by a learned velocity field, converging to the global minimum over iterations."/>
+        </div>
+
       </div>
     </div>
   </div>
-</section> -->
+</section>
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <!-- Paper video. -->
-    <!-- <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Video</h2>
-        <div class="publication-video">
-          <iframe src="https://www.youtube.com/embed/TODO?rel=0&amp;showinfo=0"
-                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div> -->
-    <!--/ Paper video. -->
 
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
@@ -205,181 +294,307 @@
 
 
 <section class="section">
-  
+
   <!-- <div class="container is-max-desktop"> -->
-    <!-- Section 1: Conceptual Overview (paper Fig. 1)
-    <h2 class="title is-3">Bridging optimization and generative modeling</h2>
-    <div class="column">
-      <div class="columns is-centered">
-        <img src="figs/overview.jpg"
-          class="center-image"
-          style="padding: 0px 50px 0px 0px; max-width: 50%;"
-          alt="Conceptual overview of FlowOptimizer"/>
-          <p>
-            <b>FlowOptimizer</b> learns to optimize by treating each iteration as a learned <b>transport of a population</b> of candidate solutions, driven by a flow-based velocity field.
-            <br><br>
-            From an <b>optimization</b> perspective, it bridges <b>gradient-based</b> methods (which exploit local derivative information) and <b>sampling-based</b> methods (which explore robustly but scale poorly), combining their complementary strengths in a single learnable framework.
-            <br><br>
-            From a <b>machine learning</b> perspective, it lies at the intersection of <b>learning-to-optimize</b> and <b>generative modeling</b> &mdash; leveraging the expressiveness of flow models to capture population-level optimization dynamics.
-          </p>
-      </div>
-    </div> -->
+    <!-- Section 1: Conceptual Overview (paper Fig. 1) -->
+    <div class="section-card">
+      <h2 class="section-heading is-centered">How to <span class="accent">learn-to-optimize</span> effectively?</h2>
+      <div class="poster poster--bare">
+        <div class="poster-inner">
 
-    <!-- Section 2: Core Iteration (paper Fig. 2, Eqs. 2-3) -->
-    <!-- <div class="column"></div>
-    <h2 class="title is-3">One iteration = a learned population update</h2>
-    <div class="column">
-      <div class="columns is-centered">
-        <img src="figs/core_iteration.jpg"
-          class="center-image"
-          style="padding: 0px 50px 0px 0px; max-width: 50%;"
-          alt="FlowOptimizer core iteration"/>
-          <p>
-            At each iteration \(k\), FlowOptimizer transforms a <b>population</b> of candidate solutions \(\mathcal{X}^k=\{x^k_j\}_{j=1}^P\) into an improved one, conditioned on contextual information \(c^k\) (objective values, gradients, and population-level statistics):
-            <br><br>
-            <center>\(\mathcal{X}^{k+1} = \mathcal{T}(\mathcal{X}^k, c^k)\)</center>
-            <br>
-            We parameterize this transformation as the flow induced by a learnable, context-conditioned <b>velocity field</b> \(v_\theta\) acting jointly on the whole population:
-            <br><br>
-            <center>\(\dot{z}_t = v_\theta(z_t, t, c^k), \qquad z_{t=0}=\mathcal{X}^k\)</center>
-            <br>
-            The update is obtained by integrating the ODE and setting \(\mathcal{X}^{k+1}=z_{t=1}\). A <b>self-attention</b> architecture makes \(v_\theta\) permutation-equivariant over the population, capturing inter-member interactions. An optional base sampler can be applied first to stabilize exploration.
-          </p>
-      </div>
-    </div> -->
+          <!-- Goal -->
+          <div class="poster-box poster-box--goal">
+            <span class="box-title">Goal:</span>
+            <p><b>Learn an optimizer</b> that <b>reaches high-quality solutions fast</b> for a given problem class</p>
+          </div>
 
-    <!-- Section 3: Deep Unfolding (paper Fig. 3, Eqs. 12-13) -->
-    <!-- <div class="column"></div>
-    <h2 class="title is-3">Unfolding the flow into a deep optimizer</h2>
-    <div class="column">
-      <div class="content">
-        <img src="figs/unfolded_architecture.jpg"
-          class="center-image"
-          width="90%"
-          alt="deep unfolded FlowOptimizer architecture"/>
+          <!-- Optimization point of view -->
+          <div class="poster-rowtitle">Optimization point of view:</div>
+          <div class="poster-row">
+            <div class="poster-card poster-card--purple">
+              <span class="card-title">Gradient-based optimization</span>
+              <span class="bullet"><span class="pro">&#10003;</span> Uses local derivative information</span>
+              <span class="bullet"><span class="con">&#10007;</span> May get stuck in local minima</span>
+            </div>
+            <div class="poster-card poster-card--orange">
+              <span class="card-title">Sampling-based optimization</span>
+              <span class="bullet"><span class="pro">&#10003;</span> Exploration, can avoid local minima</span>
+              <span class="bullet"><span class="con">&#10007;</span> Struggles to scale to high dimensions</span>
+            </div>
+          </div>
+
+          <!-- Machine Learning point of view -->
+          <div class="poster-rowtitle">Machine Learning point of view:</div>
+          <div class="poster-row">
+            <div class="poster-card poster-card--purple">
+              <span class="card-title">Learning-to-optimize</span>
+              <span class="bullet plain">Learn efficient optimization algorithm steps from data</span>
+            </div>
+            <div class="poster-card poster-card--orange">
+              <span class="card-title">Generative modeling</span>
+              <span class="bullet plain">Learn to generate samples from multimodal complex distributions</span>
+            </div>
+          </div>
+
+          <!-- Key Idea -->
+          <div class="poster-box poster-box--key">
+            <span class="box-title">Key Idea:</span>
+            <p>Represent <b>optimization steps</b> as a <b>flow model (learned velocity field)</b> over a <b>population of candidate solution points</b></p>
+          </div>
+        </div>
       </div>
     </div>
-    <p>
-      We unroll \(K\) FlowOptimizer iterations as sequential layers of a deep network, yielding the full <b>deep unfolded</b> architecture trained end-to-end. Training proceeds in two phases:
-      <br><br>
-      <b>1. Flow-matching pre-training.</b> A single velocity field is trained in a <b>simulation-free</b> manner to match displacements from source populations to improved target populations obtained by sampling the objective &mdash; no ground-truth solutions required.
-      <br><br>
-      <b>2. End-to-end fine-tuning.</b> The unfolded layers are jointly optimized by directly minimizing the objective values of the population iterates. The per-iteration loss balances the <i>best</i> and <i>mean</i> objective in the population,
-      <br><br>
-      <center>\(\ell_k(\mathcal{X}^k) = \alpha\,\mathrm{Best}(f(\mathcal{X}^k)) + (1-\alpha)\,\mathrm{Mean}(f(\mathcal{X}^k))\)</center>
-      <br>
-      and the total training loss aggregates these across all unfolded iterations with weights \(w_k\):
-      <br><br>
-      <center>\(\mathcal{L}_{\mathrm{FT}} = \sum_{k=1}^{K} w_k\,\ell_k(\mathcal{X}^k)\)</center>
-      <br>
-      This makes FlowOptimizer a fully <b>self-supervised</b> optimizer that learns purely from objective evaluations.
-    </p> -->
+</section>
 
-    <!-- Results 1: Standard Benchmarks (paper Fig. 4) -->
-    <!-- <div class="column"></div>
-    <h2 class="title is-3">Results: standard optimization benchmarks</h2>
-    <div class="column">
-      <div class="content">
-        <img src="figs/benchmarks.jpg"
-          class="center-image"
-          width="90%"
-          alt="standard optimization benchmark results"/>
+
+<!-- Section 2: Core Iteration (paper Fig. 2) -->
+<section class="section">
+  <div class="section-card">
+    <h2 class="section-heading is-centered"><span class="accent">FlowOptimizer:</span> A flow model as the core optimization step</h2>
+
+    <!-- Core-iteration diagram -->
+    <figure class="section-fig">
+      <img src="./figs/core_flowopt.png"
+           alt="One FlowOptimizer core iteration: the current population is passed through an optional base sampler to z0, then a context-conditioned flow model integrates the velocity field to z1, producing the next population; the context c^k aggregates objective values, gradients, and population statistics."/>
+    </figure>
+
+    <!-- 6 concept boxes (3 x 2) -->
+    <div class="core-grid">
+
+      <div class="core-box core-box--blue">
+        <span class="core-box__title">Optimization problem</span>
+        <p>Solve unconstrained optimization problems from a given problem class</p>
+        \[ \min_{x\in\mathbb{R}^n} f(x) \]
       </div>
-      <p align="center">
-        <b>Highly non-convex benchmarks (Ackley, Rastrigin, Levy, \(n=30\)).</b> FlowOptimizer reaches significantly lower objective error in shorter wall-clock time, with reduced variance across runs, while gradient-based and L2O baselines stagnate in poor local minima and sampling-based methods converge slowly.
-      </p>
+
+      <div class="core-box core-box--pink">
+        <span class="core-box__title">Learn a population update</span>
+        <p>We wish to learn a model that transforms populations of points</p>
+        \[ \mathcal{X}^{k+1} = \mathcal{T}(\mathcal{X}^k,\, c^k) \]
+      </div>
+
+      <div class="core-box core-box--peach">
+        <span class="core-box__title">Velocity field</span>
+        <p>Represent via a velocity field ODE that operates on the populations</p>
+        \[ \dot{z}_t = v_\theta(z_t,\, t,\, c^k), \quad z_{t=0}=\mathcal{X}^k \]
+      </div>
+
+      <div class="core-box core-box--purple">
+        <span class="core-box__title">Conditioned on Context</span>
+        <p>Velocity field NN is conditioned on population objectives, ranking, gradient information, population statistics, etc.</p>
+      </div>
+
+      <div class="core-box core-box--lavender">
+        <span class="core-box__title">Permutation Invariance</span>
+        <p>Velocity field is parametrized with a self-attention architecture that operates jointly on the population state and the local context</p>
+      </div>
+
+      <div class="core-box core-box--green">
+        <span class="core-box__title">Initial training phase</span>
+        <p>Flow matching loss to match displacements to improved populations</p>
+        \[ \mathcal{L}_{\mathrm{FM}} = \mathbb{E}_{t,z_0,z_1}\, \lVert v_\theta(z_t,t,c) - \Delta z \rVert_2^2 \]
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Section 3: Deep Unfolding (paper Fig. 3) -->
+<section class="section">
+  <div class="section-card">
+    <h2 class="section-heading is-centered"><span class="accent">Deep Unfolded</span> FlowOptimizer</h2>
+
+    <!-- Deep-unfolded architecture diagram -->
+    <figure class="section-fig">
+      <img src="./figs/deep_unfolded_flowopt.png"
+           alt="Deep-unfolded FlowOptimizer: K flow-model iterations, each conditioned on an extended context, unrolled as sequential layers and trained end-to-end against a training loss."/>
+    </figure>
+
+    <p class="unfold-subtitle">
+      <span class="accent">Unroll FlowOptimizer for \(K\) iterations as sequential layers.</span><br>
+      <b>Extended context</b> including history of best points, population statistics history, etc.
+    </p>
+
+    <!-- 3 boxes -->
+    <div class="core-grid">
+
+      <div class="core-box core-box--blue">
+        <span class="core-box__title">Fine-tuning phase</span>
+        <p>Training loss directly minimizes the weighted sum of all iteration objectives</p>
+        \[ \mathcal{L}_{\mathrm{FT}} = \sum_{k=1}^{K} w_k\, \ell_k(\mathcal{X}^k) \]
+      </div>
+
+      <div class="core-box core-box--peach">
+        <span class="core-box__title">Per-iteration loss</span>
+        <p>Combines mean and best-sample (softmin) values of populations</p>
+        \[ \begin{aligned} \ell_k(\mathcal{X}^k) = {}&\alpha\,\mathrm{Best}\big(f(\mathcal{X}_k)\big) \\ &+ (1-\alpha)\,\mathrm{Mean}\big(f(\mathcal{X}_k)\big) \end{aligned} \]
+      </div>
+
+      <div class="core-box core-box--green">
+        <span class="core-box__title">Self-supervised</span>
+        <p>Training happens in a self-supervised manner. We only rely on evaluating the populations at each iteration without requiring any known solutions!</p>
+      </div>
+
     </div>
 
-    <!-- Results 2: Real-World Problems (paper Table 1) -->
-    <!-- <div class="column"></div>
-    <h2 class="title is-3">Results: real-world optimization problems</h2>
-    <div class="column">
-      <div class="content">
-        <p>
-          Across robotics, power grid, and supply chain problems, FlowOptimizer consistently achieves the lowest error, with the performance gap <b>widening as the problem dimension grows</b>. The table reports the average ratio \(\mathrm{Best}(f(\mathcal{X}^k))/f(\mu^0)\) (lower is better); the best result per row is in <b>bold</b>.
-        </p>
-        <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-text-centered"> --> -->
-          <!-- <thead>
-            <tr>
-              <th>Problem Class</th>
-              <th>Dim. \(n\)</th>
-              <th>RS</th>
-              <th>CEM</th>
-              <th>CMA-ES</th>
-              <th>MS-GD</th>
-              <th>MS-NAG</th>
-              <th>L2O-GD</th>
-              <th>FlowOpt (ours)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td rowspan="2">Robotic Arm</td>
-              <td>10</td><td>0.18</td><td>0.09</td><td>0.008</td><td>0.014</td><td>0.021</td><td>0.012</td><td><b>0.003</b></td>
-            </tr>
-            <tr>
-              <td>30</td><td>0.31</td><td>0.18</td><td>0.04</td><td>0.18</td><td>0.17</td><td>0.12</td><td><b>0.007</b></td>
-            </tr>
-            <tr>
-              <td rowspan="2">Power Grid</td>
-              <td>20</td><td>0.53</td><td>0.14</td><td>0.03</td><td>0.05</td><td>0.03</td><td>0.03</td><td><b>5e-4</b></td>
-            </tr>
-            <tr>
-              <td>50</td><td>0.83</td><td>0.31</td><td>0.11</td><td>0.23</td><td>0.17</td><td>0.08</td><td><b>1.2e-3</b></td>
-            </tr>
-            <tr>
-              <td rowspan="2">Supply Chain</td>
-              <td>40</td><td>0.47</td><td>0.09</td><td>0.05</td><td>0.07</td><td>0.03</td><td>0.013</td><td><b>0.007</b></td>
-            </tr>
-            <tr>
-              <td>80</td><td>0.68</td><td>0.14</td><td>0.06</td><td>0.09</td><td>0.03</td><td>0.027</td><td><b>0.013</b></td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Full-width connections box -->
+    <div class="core-box core-box--neutral connections-box">
+      <span class="core-box__title">Connections to classical and learned optimizers</span>
+      <ul class="connections-list">
+        <li><b>No base sampler, \(N=1\)</b> &rarr; recovers first-order and learning-to-optimize methods</li>
+        <li><b>No base sampler, \(N&gt;1\)</b> &rarr; resembles particle swarm optimization (PSO)</li>
+        <li><b>Gaussian base sampler</b> &rarr; resembles CEM and evolutionary strategies</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- Section 4: Standard Non-Convex Benchmarks (paper Fig. 4) -->
+<section class="section">
+  <div class="section-card section-card--wide">
+    <h2 class="section-heading is-centered">Standard Non-Convex Optimization Benchmarks</h2>
+
+    <!-- Top row: two callout boxes (left) + surface illustrations (right) -->
+    <div class="nc-top">
+      <div class="nc-callouts">
+        <div class="nc-callout nc-callout--cream">
+          <b>Train</b> and <b>evaluate</b> on <b>challenging non-convex optimization</b> benchmarks
+        </div>
+        <div class="nc-callout nc-callout--green">
+          <b>FlowOptimizer</b> reaches <b>high-quality</b> solutions <b>much faster</b> than gradient/sampling/L2O-based baselines
+        </div>
       </div>
+      <figure class="nc-surfaces">
+        <img src="./figs/nonconvex_2d_illustration.png"
+             alt="3D surface plots of the Ackley, Rastrigin, and Levy non-convex benchmark functions."/>
+      </figure>
     </div>
 
-    <!-- Results 3: Generalization (paper Fig. 5) -->
-    <!-- <div class="column"></div>
-    <h2 class="title is-3">Results: generalization to higher dimensions</h2>
-    <div class="column">
-      <div class="content">
-        <img src="figs/generalization.jpg"
-          class="center-image"
-          width="80%"
-          alt="generalization to higher-dimensional problems"/>
+    <!-- Main results figure: convergence curves + error histograms -->
+    <figure class="section-fig section-fig--full">
+      <img src="./figs/non_convex_exp.png"
+           alt="Results on Ackley, Rastrigin, and Levy (20D): FlowOptimizer reaches orders-of-magnitude lower best-f error in far less wall-clock time than CEM, CMA-ES, MS-GD, MS-NAG, MS-Adam, L2O-GD, PSO, and RS baselines; error histograms show its error distribution concentrated well below all baselines."/>
+    </figure>
+  </div>
+</section>
+
+
+<!-- Section 5: Real-World Problems (paper Table 1) -->
+<section class="section">
+  <div class="section-card section-card--wide">
+    <h2 class="section-heading is-centered">Real-World Problems</h2>
+
+    <div class="nc-callout nc-callout--green rw-callout">
+      <b>FlowOptimizer</b> also outperforms baselines in real-world non-convex optimization problems.
+    </div>
+
+    <div class="rw-table-wrap">
+      <table class="rw-table">
+        <thead>
+          <tr>
+            <th class="rw-left">Problem Class</th>
+            <th>Dim. \(n\)</th>
+            <th class="rw-ours">FlowOpt (ours)</th>
+            <th>RS</th>
+            <th>CEM</th>
+            <th>CMA-ES</th>
+            <th>MSGD</th>
+            <th>MSNAG</th>
+            <th>MS-Adam</th>
+            <th>L2O-GD</th>
+            <th>PSO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rw-left" rowspan="2">Robotic Arm</td>
+            <td>10</td><td class="rw-ours"><b>0.003</b></td><td>0.18</td><td>0.09</td><td>0.008</td><td>0.014</td><td>0.021</td><td>0.009</td><td>0.012</td><td>0.005</td>
+          </tr>
+          <tr>
+            <td>30</td><td class="rw-ours"><b>0.007</b></td><td>0.31</td><td>0.18</td><td>0.04</td><td>0.18</td><td>0.17</td><td>0.07</td><td>0.12</td><td>0.011</td>
+          </tr>
+          <tr>
+            <td class="rw-left" rowspan="2">Power Grid</td>
+            <td>20</td><td class="rw-ours"><b>5e-4</b></td><td>0.53</td><td>0.14</td><td>0.03</td><td>0.05</td><td>0.03</td><td>0.007</td><td>0.03</td><td>0.02</td>
+          </tr>
+          <tr>
+            <td>50</td><td class="rw-ours"><b>1.2e-3</b></td><td>0.83</td><td>0.31</td><td>0.11</td><td>0.23</td><td>0.17</td><td>0.05</td><td>0.08</td><td>0.09</td>
+          </tr>
+          <tr>
+            <td class="rw-left" rowspan="2">Supply Chain</td>
+            <td>40</td><td class="rw-ours"><b>0.007</b></td><td>0.47</td><td>0.09</td><td>0.05</td><td>0.07</td><td>0.03</td><td>0.02</td><td>0.013</td><td>0.02</td>
+          </tr>
+          <tr>
+            <td>80</td><td class="rw-ours"><b>0.013</b></td><td>0.68</td><td>0.14</td><td>0.06</td><td>0.09</td><td>0.03</td><td>0.02</td><td>0.027</td><td>0.03</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- Section 6: Scalability to high dimensions (paper Fig. 5) -->
+<section class="section">
+  <div class="section-card section-card--wide">
+    <h2 class="section-heading is-centered">Scalability to high-dimensional problems</h2>
+
+    <div class="nc-top">
+      <div class="nc-callouts">
+        <div class="nc-callout nc-callout--cream">
+          <b>Train on 20D problems</b> and then <b>evaluate on 200D ones</b> from the same class
+        </div>
+        <div class="nc-callout nc-callout--green">
+          <b>FlowOptimizer</b> maintains its performance on <b>higher dimensions</b> than the ones used for training
+        </div>
       </div>
-      <p align="center">
-        <b>Trained on 20D, deployed on 200D (\(\times 10\)).</b> The dimension-agnostic variant of FlowOptimizer retains strong performance despite the tenfold increase in dimensionality, while gradient-based, sampling-based, and L2O baselines degrade severely under the same wall-clock budget.
-      </p>
-    </div> -->
+      <figure class="nc-surfaces">
+        <img src="./figs/scale_exp.png"
+             alt="Ackley 200D and Levy 200D convergence: trained on 20D and evaluated on 200D, FlowOptimizer still reaches orders-of-magnitude lower best-f error in far less wall-clock time than all baselines, which stagnate."/>
+      </figure>
+    </div>
+  </div>
+</section>
 
 
-  <!-- Concurrent Work. -->
-  <!-- <div class="column"></div>
-  <h2 class="title is-3">Related Work</h2>
-  <div class="column">
-    <div class="content">
-      <div class="content has-text-justified">
-        <p>
-          This work is built on our previous work <a href="https://mit-realm.github.io/gcbfplus/">GCBF+</a> and <a href="https://mit-realm.github.io/gcbf-website/">GCBFv0</a>, which eliminates the requirement of a performant nominal policy and the knowledge of dynamics. 
-          <br>
-          <br>
-          For the multi-agent constrained optimal control problem, we can also directly solve it without a CBF (better sampling efficiency but less robustness) using Distributed Epigraph Form MARL (<a href="https://mit-realm.github.io/def-marl/">Def-MARL</a>).
-          <br>
-          <br>
-          For a survey of the field of learning safe control for multi-robot systems, see <a rel="survey" href="https://arxiv.org/pdf/2311.13714.pdf">this paper</a>.
-        </p>
+<!-- Section 7: Key Take-Aways -->
+<section class="section">
+  <div class="section-card section-card--wide">
+    <h2 class="section-heading is-centered">Key Take-Aways: Why <span class="accent">FlowOptimizer</span> works well?</h2>
+
+    <div class="core-grid">
+      <div class="core-box core-box--green">
+        <span class="core-box__title">&#10038;&nbsp;Flows for optimization</span>
+        <p>Highly expressive for optimization steps over populations of samples</p>
+      </div>
+      <div class="core-box core-box--green">
+        <span class="core-box__title">&#10038;&nbsp;Learning problem geometry</span>
+        <p>Learns recurrent patterns of the geometry of the underlying problem class</p>
+      </div>
+      <div class="core-box core-box--green">
+        <span class="core-box__title">&#10038;&nbsp;Population interactions</span>
+        <p>Operates on populations and learns interactions among members</p>
       </div>
     </div>
   </div>
-</section> --> -->
+</section>
+
+
 
 
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>Citation coming soon.</code></pre>
+    <pre><code>@inproceedings{
+saravanos2026learningtooptimize,
+title={Learning-to-Optimize via Deep Unfolded Flows},
+author={Augustinos D Saravanos and Oswin So and H M Sabbir Ahmad and Chuchu Fan},
+booktitle={Forty-third International Conference on Machine Learning},
+year={2026},
+url={https://openreview.net/forum?id=ZOtOq7hxJP}
+}</code></pre>
   </div>
 </section>
 
